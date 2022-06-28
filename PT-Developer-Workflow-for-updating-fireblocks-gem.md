@@ -11,13 +11,9 @@ These directions are for a development work flow for making changes to the PT in
 8. In the gemfile of our prime trust api repo, update the reference to the fireblocks gem. Remove any paths to local branches that may have been added for development and update the version.
 
 ## Working with your gem branch locally
-These directions are based on this [blog post](https://rossta.net/blog/how-to-specify-local-ruby-gems-in-your-gemfile.html) and the linked documentation in the steps.
-If you are making changes to the Fireblocks gem in conjunction with changes to the prime_trust_api repo, you can work with both locally without pushing branches. Check the documentation for [bundle config](https://bundler.io/v2.3/man/bundle-config.1.html#LOCAL-GIT-REPOS) for the most up to date directions. But the basic steps are:
-1. In gemfile on the branch in the other repo you are working with (not the fireblocks gem repo) point towards the branch you created. It will be something like this:
-`gem 'fireblocks', '0.3.0', require: false, git: 'https://github.com/fundamerica/fireblocks.git', branch: 'mburns/CRYPTO-141-old-workspace-credentials'`
-2. Run the bundle config (see [documentation](https://bundler.io/v2.3/man/bundle-config.1.html#LOCAL-GIT-REPOS) for how to write the complete command) in your terminal. It will be something like
-`bundle config set --local local.GEM_NAME /path/to/local/git/repository`
-3. Important! You have to undo the local config when you are done working with your local fireblocks gem branch in order for your gemfile to resume using the remote gem.
-`bundle config --delete local.YOUR_GEM_NAME`
-4. After your fireblocks gem branch is merged into main, update the gemfile in the prime trust api repo to remove the path to your development branch and update the version number.
+In the Gemfile comment out the fireblocks gem and add
+`gem "fireblocks", path: "/path/to/fireblocks"`
+
+Or to point to your pushed branch on github
+`gem: 'fireblocks', git: 'https://github.com/fundamerica/fireblocks.git', branch: 'my-branch-name'`
 
